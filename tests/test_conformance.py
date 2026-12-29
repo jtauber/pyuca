@@ -48,5 +48,5 @@ def test_non_ignorable_conformance(version):
 
 def test_runtime_version_is_covered():
     # Guard against the whole suite silently skipping: the running interpreter
-    # must have a matching bundled conformance fixture (true for 3.11-3.14).
+    # must have a matching bundled conformance fixture (true for 3.11-3.15).
     assert RUNTIME_UNICODE in available_versions()
