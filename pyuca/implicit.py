@@ -59,6 +59,7 @@ _EXTENSION_HAN_RANGES: tuple[tuple[int, int], ...] = (
     (0x2EBF0, 0x2EE5F),  # Extension I  (Unicode 15.1)
     (0x30000, 0x3134F),  # Extension G  (Unicode 13.0)
     (0x31350, 0x323AF),  # Extension H  (Unicode 15.0)
+    (0x323B0, 0x3347F),  # Extension J  (Unicode 17.0)
 )
 
 _CORE_HAN_BASE = 0xFB40

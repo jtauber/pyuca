@@ -1,6 +1,6 @@
 """Deterministic unit tests for implicit weighting (independent of runtime)."""
 
-from pyuca.implicit import implicit_weight
+from pyuca.implicit import _is_extension_han, implicit_weight
 
 
 def test_core_han_uro():
@@ -17,6 +17,14 @@ def test_core_han_noncomposing_compatibility_ideograph():
 def test_extension_han():
     # U+3400 (Extension A) -> base 0xFB80.
     assert implicit_weight(0x3400, [])[0][0] == 0xFB80
+
+
+def test_extension_j_is_extension_han():
+    # Added in Unicode 17.0, so older runtimes see these as unassigned; check
+    # the block itself rather than the weight.
+    assert _is_extension_han(0x323B0)
+    assert _is_extension_han(0x33479)
+    assert not _is_extension_han(0x33480)
 
 
 def test_implicit_range_uses_shared_origin():
