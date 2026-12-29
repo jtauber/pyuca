@@ -25,11 +25,17 @@ at the primary level.
 
 The Unicode Collation Algorithm and pyuca also support contraction and
 expansion. **Contraction** is where multiple letters are treated as a single
-unit. In Spanish, ``ch`` is treated as a letter coming between ``c`` and ``d``
-so that, for example, words beginning ``ch`` should sort after all other words
-beginnings with ``c``. **Expansion** is where a single letter is treated as
-though it were multiple letters. In German, ``ä`` is sorted as if it were
+unit. In traditional Spanish order, ``ch`` is treated as a letter coming between
+``c`` and ``d`` so that, for example, words beginning ``ch`` sort after all other
+words beginning with ``c``. **Expansion** is where a single letter is treated as
+though it were multiple letters. For example, ``æ`` is sorted as if it were
 ``ae``, i.e. after ``ad`` but before ``af``.
+
+By default, pyuca uses Unicode's standard table (the DUCET), which isn't tailored
+to any one language. It expands ``æ`` as above, but it doesn't include orders that
+belong to a particular language, such as the Spanish ``ch`` or the German phone
+book order, where ``ä`` is sorted like ``ae``. For those, supply your own
+collation element table (see below).
 
 ## How to use it
 
