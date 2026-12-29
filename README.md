@@ -7,9 +7,11 @@
 
 This is a Python implementation of the
 [Unicode Collation Algorithm (UCA)](https://www.unicode.org/reports/tr10/). It
-passes 100% of the UCA conformance tests for every bundled Unicode version
-(5.2.0 through 17.0.0) with a variable-weighting setting of Non-ignorable, when
-run on an interpreter whose Unicode version matches (see *Versioning* below).
+passes 100% of the UCA conformance tests for Unicode 14.0.0, 15.0.0, 15.1.0,
+16.0.0 and 17.0.0 with a variable-weighting setting of Non-ignorable, each
+tested on the Python version whose Unicode version matches (see *Versioning*
+below). Tables for older versions, from 5.2.0 to 13.0.0, are bundled too, but no
+supported Python matches them, so the automatic tests don't cover them.
 
 ## What do you use it for?
 
@@ -59,6 +61,7 @@ the bundled table matching `unicodedata.unidata_version` automatically:
 | 3.12   | 15.0.0  | `Collator_15_0_0` |
 | 3.13   | 15.1.0  | `Collator_15_1_0` |
 | 3.14   | 16.0.0  | `Collator_16_0_0` |
+| 3.15   | 17.0.0  | `Collator_17_0_0` |
 
 To pin a specific version regardless of the interpreter, import it directly:
 
@@ -67,8 +70,7 @@ To pin a specific version regardless of the interpreter, import it directly:
 
 Bundled tables (`Collator_5_2_0`, `Collator_6_3_0`, `Collator_8_0_0`,
 `Collator_9_0_0`, `Collator_10_0_0`, `Collator_13_0_0` … `Collator_17_0_0`)
-remain importable for reproducibility; `17.0.0` is included ahead of a CPython
-release that ships Unicode 17.
+remain importable for reproducibility.
 
 > **Upgrading from 1.x?** 2.0 drops Python 2 and no longer picks the collator
 > from `sys.version_info`. On modern Pythons the default previously resolved to

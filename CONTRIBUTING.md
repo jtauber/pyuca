@@ -13,8 +13,8 @@ The project uses [uv](https://docs.astral.sh/uv/):
 
 All of the above must pass. Because `sort_key` normalizes with the standard
 library's `unicodedata`, the conformance suite for a given UCA version only runs
-on an interpreter whose Unicode version matches; CI covers 3.11–3.14 so that
-14.0.0–16.0.0 are each exercised on their matching runtime.
+on an interpreter whose Unicode version matches; CI covers 3.11–3.15 so that
+14.0.0–17.0.0 are each exercised on their matching runtime.
 
 The bundled DUCET tables and conformance fixtures are downloaded from
 unicode.org and can be regenerated with:

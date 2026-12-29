@@ -48,12 +48,12 @@ from 1.x on modern Pythons (see the first bug fix below).
   is enforced.
 - Added full type hints, a `py.typed` marker, and pyright (standard mode).
 - Replaced flake8 with ruff; CI moved from Travis to GitHub Actions
-  (Python 3.11–3.14).
+  (Python 3.11–3.15).
 
 ### Known limitations
 
 - Only the Non-ignorable variable-weighting setting is implemented. The Shifted
   conformance fixtures are bundled but not yet exercised.
 - A bundled version's conformance is only guaranteed on an interpreter whose
-  `unicodedata` matches it. `Collator_17_0_0` is provided ahead of a CPython
-  release shipping Unicode 17.
+  `unicodedata` matches it. No supported Python matches 5.2.0 to 13.0.0, so
+  the automatic tests don't cover them.
